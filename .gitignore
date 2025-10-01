@@ -1,0 +1,25 @@
+# Gradle files
+.gradle
+build/
+
+# IDE files (IntelliJ, Eclipse, NetBeans)
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+bin/
+
+# macOS files
+.DS_Store
+
+# Windows files
+Thumbs.db
+
+# Log files
+*.log
+
+# Local configuration
+local.properties

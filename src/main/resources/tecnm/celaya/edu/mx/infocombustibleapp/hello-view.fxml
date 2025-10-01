@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="TOP_CENTER" prefHeight="750.0" prefWidth="700.0" spacing="15.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tecnm.celaya.edu.mx.infocombustibleapp.HelloController">
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+   <children>
+      <Button fx:id="registros" mnemonicParsing="false" onAction="#mostrarRegistros" text="MOSTRAR REGISTROS DE VIAJES" />
+      <TableView fx:id="tablaViajes" prefHeight="200.0">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="40.0" text="ID" />
+            <TableColumn fx:id="colMarca" prefWidth="100.0" text="MARCA" />
+            <TableColumn fx:id="colModelo" prefWidth="100.0" text="MODELO" />
+            <TableColumn fx:id="colKmInicio" prefWidth="120.0" text="KM INICIO" />
+            <TableColumn fx:id="colKmFinal" prefWidth="120.0" text="KM FINAL" />
+            <TableColumn fx:id="colLitros" prefWidth="150.0" text="LTS CONSUMIDOS" />
+         </columns>
+      </TableView>
+      <Separator prefWidth="200.0" />
+      <Label text="Información Detallada del Viaje Seleccionado" style="-fx-font-weight: bold;"/>
+      <HBox spacing="20.0">
+         <children>
+            <ImageView fx:id="imgFotografia" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
+            <GridPane hgap="10.0" vgap="5.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <Label text="Color:" />
+                  <Label text="Transmisión:" GridPane.rowIndex="1" />
+                  <Label text="Frenos:" GridPane.rowIndex="2" />
+                  <Label text="Puertas:" GridPane.rowIndex="3" />
+                  <TextField fx:id="txtColor" editable="false" GridPane.columnIndex="1" />
+                  <TextField fx:id="txtTransmision" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextField fx:id="txtFrenos" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <TextField fx:id="txtPuertas" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+               </children>
+            </GridPane>
+            <GridPane hgap="10.0" vgap="5.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <Label text="Rendimiento:" />
+                  <Label text="Consumo:" GridPane.rowIndex="1" />
+                  <TextField fx:id="rendimiento" editable="false" promptText="km/L" GridPane.columnIndex="1" />
+                  <TextField fx:id="consumo100km" editable="false" promptText="L/100km" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+               </children>
+            </GridPane>
+         </children>
+      </HBox>
+       <Separator prefWidth="200.0" />
+       <Label text="Planificador de Viajes" style="-fx-font-weight: bold;"/>
+      <GridPane hgap="10" vgap="10">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Label text="Origen:" />
+            <Label text="Destino:" GridPane.rowIndex="1" />
+            <ComboBox fx:id="origen" prefWidth="150.0" GridPane.columnIndex="1" />
+            <ComboBox fx:id="destino" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Rendimiento Auto (km/L):" GridPane.columnIndex="2" />
+            <Label text="Precio Gasolina ($/L):" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <TextField fx:id="txtRendimientoPromedio" promptText="Ej: 15.5" GridPane.columnIndex="3" />
+            <TextField fx:id="precioGasolina" promptText="Ej: 23.45" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            <Button fx:id="calcular" mnemonicParsing="false" onAction="#calcularCostoViaje" text="Calcular Costo de Viaje" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <VBox alignment="CENTER" spacing="5.0" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="2">
+               <children>
+                  <Label fx:id="lblResultadoViaje" style="-fx-font-weight: bold;" text="Resultado del Viaje" />
+                  <Label fx:id="lblCostoViaje" text="Costo: $0.00 | Litros: 0.0 L | Distancia: 0 km" />
+               </children>
+            </VBox>
+         </children>
+      </GridPane>
+   </children>
+</VBox>
